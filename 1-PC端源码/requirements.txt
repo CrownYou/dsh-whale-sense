@@ -1,0 +1,13 @@
+# 电脑端（eyes/）的 Python 依赖
+#
+#   python -m pip install -r eyes/requirements.txt
+#
+# 只装看得见的部分就够用：pillow + pygame
+# 语音识别（hear_whisper.py）才需要 faster-whisper / zhconv
+
+pillow>=10.0
+pygame>=2.5
+
+# 可选：把手机声音转成文字
+faster-whisper>=1.0
+zhconv>=1.4

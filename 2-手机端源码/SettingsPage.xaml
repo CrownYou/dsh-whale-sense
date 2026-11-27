@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.SettingsPage"
+             BackgroundColor="#0B0F14"
+             Title="设置">
+
+    <Grid RowDefinitions="*,Auto" Padding="16,10,16,14" RowSpacing="10">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="2" Padding="0,0,0,16">
+
+                <Label Text="画面" Style="{StaticResource SectionTitle}" />
+
+                <Label Text="分辨率（和板子同一张表，电脑端可以远程改）" Style="{StaticResource FieldLabel}" />
+                <Picker x:Name="ResolutionPicker"
+                        Title="选择分辨率"
+                        TextColor="#E6EDF3"
+                        TitleColor="#6B7A8C"
+                        BackgroundColor="#141A22" />
+
+                <Label x:Name="FpsCaption" Text="采集帧率：3 帧/秒" Style="{StaticResource FieldLabel}" />
+                <Slider x:Name="FpsSlider" Minimum="0.5" Maximum="15" Value="3" MinimumTrackColor="#22C55E" MaximumTrackColor="#2A3442" ThumbColor="#22C55E" />
+
+                <Label x:Name="QualityCaption" Text="JPEG 质量：70" Style="{StaticResource FieldLabel}" />
+                <Slider x:Name="QualitySlider" Minimum="40" Maximum="95" Value="70" MinimumTrackColor="#22C55E" MaximumTrackColor="#2A3442" ThumbColor="#22C55E" />
+
+                <Label Text="摄像头" Style="{StaticResource FieldLabel}" />
+                <Picker x:Name="CameraPicker"
+                        Title="选择摄像头"
+                        TextColor="#E6EDF3"
+                        TitleColor="#6B7A8C"
+                        BackgroundColor="#141A22" />
+
+                <Label Text="旋转（「自动」= 按手机方向把画面转正）" Style="{StaticResource FieldLabel}" />
+                <Picker x:Name="RotationPicker"
+                        Title="选择旋转"
+                        TextColor="#E6EDF3"
+                        TitleColor="#6B7A8C"
+                        BackgroundColor="#141A22" />
+
+                <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                    <Label Text="前置摄像头左右镜像" Style="{StaticResource Body}" VerticalOptions="Center" />
+                    <Switch Grid.Column="1" x:Name="MirrorSwitch" OnColor="#22C55E" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                    <Label Text="补光灯（手电筒）" Style="{StaticResource Body}" VerticalOptions="Center" />
+                    <Switch Grid.Column="1" x:Name="TorchSwitch" OnColor="#22C55E" />
+                </Grid>
+
+                <Label Text="网络" Style="{StaticResource SectionTitle}" Margin="0,16,0,0" />
+
+                <Label Text="控制端口（电脑发查询、收状态用）" Style="{StaticResource FieldLabel}" />
+                <Entry x:Name="ControlPortEntry"
+                       Keyboard="Numeric"
+                       TextColor="#E6EDF3"
+                       BackgroundColor="#141A22"
+                       Placeholder="8080"
+                       PlaceholderColor="#5F6E80" />
+
+                <Label Text="视频端口（电脑端 --port，默认 8081）" Style="{StaticResource FieldLabel}" />
+                <Entry x:Name="VideoPortEntry"
+                       Keyboard="Numeric"
+                       TextColor="#E6EDF3"
+                       BackgroundColor="#141A22"
+                       Placeholder="8081"
+                       PlaceholderColor="#5F6E80" />
+
+                <Label Text="音频端口（电脑端 --audio-port，默认 8082）" Style="{StaticResource FieldLabel}" />
+                <Entry x:Name="AudioPortEntry"
+                       Keyboard="Numeric"
+                       TextColor="#E6EDF3"
+                       BackgroundColor="#141A22"
+                       Placeholder="8082"
+                       PlaceholderColor="#5F6E80" />
+
+                <Label Text="嘴巴端口（电脑推文字/语音到手机，默认 8083）" Style="{StaticResource FieldLabel}" />
+                <Entry x:Name="MouthPortEntry"
+                       Keyboard="Numeric"
+                       TextColor="#E6EDF3"
+                       BackgroundColor="#141A22"
+                       Placeholder="8083"
+                       PlaceholderColor="#5F6E80" />
+
+                <Label Text="连接密码（留空 = 不设防；电脑端 --password 填一样的）" Style="{StaticResource FieldLabel}" />
+                <Entry x:Name="PasswordEntry"
+                       IsPassword="True"
+                       TextColor="#E6EDF3"
+                       BackgroundColor="#141A22"
+                       Placeholder="不设密码"
+                       PlaceholderColor="#5F6E80" />
+
+                <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,0">
+                    <Label Text="电脑连上/断开时响提示音" Style="{StaticResource Body}" VerticalOptions="Center" />
+                    <Switch Grid.Column="1" x:Name="ChimeSwitch" OnColor="#22C55E" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,0">
+                    <Label Text="采集麦克风（把手机声音推给电脑）" Style="{StaticResource Body}" VerticalOptions="Center" />
+                    <Switch Grid.Column="1" x:Name="MicSwitch" OnColor="#22C55E" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,0">
+                    <Label Text="主动广播（方便电脑 --ip auto 发现）" Style="{StaticResource Body}" VerticalOptions="Center" />
+                    <Switch Grid.Column="1" x:Name="AnnounceSwitch" OnColor="#22C55E" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                    <Label Text="打开 App 自动开始" Style="{StaticResource Body}" VerticalOptions="Center" />
+                    <Switch Grid.Column="1" x:Name="AutoStartSwitch" OnColor="#22C55E" />
+                </Grid>
+
+                <Label Text="分辨率 / 摄像头 / 旋转 改完会重启相机，约 1 秒；端口改了会重开 UDP 服务器。"
+                       Style="{StaticResource Hint}"
+                       FontSize="11"
+                       Margin="0,14,0,0" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Grid.Column="0"
+                    Text="取消"
+                    Clicked="OnCancelClicked"
+                    Style="{StaticResource GhostButton}"
+                    HeightRequest="48" />
+            <Button Grid.Column="1"
+                    Text="保存并应用"
+                    Clicked="OnSaveClicked"
+                    Style="{StaticResource PrimaryButton}" />
+        </Grid>
+    </Grid>
+</ContentPage>
