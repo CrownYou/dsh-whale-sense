@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.LogPage"
+             BackgroundColor="#0B0F14"
+             Title="对话 / 日志">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="12,10,12,12" RowSpacing="8">
+
+        <!-- 顶部：切换 + 关闭 -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,*,Auto" ColumnSpacing="8">
+            <Button x:Name="ChatTabButton"
+                    Text="对话"
+                    Clicked="OnChatTabClicked"
+                    Style="{StaticResource PrimaryButton}"
+                    HeightRequest="38"
+                    FontSize="13" />
+            <Button x:Name="LogTabButton"
+                    Grid.Column="1"
+                    Text="日志"
+                    Clicked="OnLogTabClicked"
+                    Style="{StaticResource GhostButton}"
+                    HeightRequest="38"
+                    FontSize="13" />
+            <Button Grid.Column="2"
+                    Text="关闭"
+                    Clicked="OnCloseClicked"
+                    Style="{StaticResource GhostButton}"
+                    HeightRequest="38"
+                    WidthRequest="72"
+                    FontSize="13" />
+        </Grid>
+
+        <!-- 电脑连接状态：一眼看出在不在线 -->
+        <Border Grid.Row="1"
+                BackgroundColor="#10161E"
+                Stroke="#1E2937"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 10"
+                Padding="10,6">
+            <Label x:Name="PeerStatusLabel"
+                   Text="○ 电脑未连接"
+                   FontSize="12"
+                   TextColor="#7C8A9A"
+                   LineBreakMode="TailTruncation" />
+        </Border>
+
+        <!-- 对话面板 -->
+        <Grid x:Name="ChatPanel" Grid.Row="2" RowDefinitions="*,Auto,Auto" RowSpacing="8">
+            <Border Grid.Row="0"
+                    BackgroundColor="#05070A"
+                    Stroke="#1E2937"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="10">
+                <ScrollView x:Name="ChatScroll">
+                    <VerticalStackLayout x:Name="ChatStack" Spacing="8" />
+                </ScrollView>
+            </Border>
+
+            <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Entry x:Name="ChatEntry"
+                       Placeholder="说点什么，发给电脑…"
+                       PlaceholderColor="#6B7A8C"
+                       TextColor="#E6EDF3"
+                       BackgroundColor="#141A22"
+                       Completed="OnSendClicked"
+                       ReturnType="Send"
+                       HeightRequest="44" />
+                <Button Grid.Column="1"
+                        Text="发送"
+                        Clicked="OnSendClicked"
+                        Style="{StaticResource PrimaryButton}"
+                        HeightRequest="44"
+                        WidthRequest="76"
+                        FontSize="14" />
+            </Grid>
+
+            <!-- 发送失败就在这里提示一行，不弹大窗口 -->
+            <Label x:Name="SendErrorLabel"
+                   Grid.Row="2"
+                   Text=""
+                   FontSize="11"
+                   TextColor="#EF4444"
+                   LineBreakMode="WordWrap"
+                   IsVisible="False" />
+        </Grid>
+
+        <!-- 日志面板 -->
+        <Grid x:Name="LogPanel" Grid.Row="2" RowDefinitions="*,Auto" RowSpacing="8" IsVisible="False">
+            <Border Grid.Row="0"
+                    BackgroundColor="#05070A"
+                    Stroke="#1E2937"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="10">
+                <ScrollView x:Name="LogScroll">
+                    <Label x:Name="LogLabel"
+                           Text="暂无日志"
+                           FontSize="11"
+                           TextColor="#9FB0C0"
+                           LineBreakMode="WordWrap" />
+                </ScrollView>
+            </Border>
+
+            <Button Grid.Row="1"
+                    Text="清空日志"
+                    Clicked="OnClearClicked"
+                    Style="{StaticResource GhostButton}"
+                    HeightRequest="38"
+                    FontSize="13" />
+        </Grid>
+
+        <!-- 底部提示 -->
+        <Label x:Name="HintLabel"
+               Grid.Row="3"
+               Text="在手机上说话/打字发给电脑；电脑收到后这里会显示「已读」。"
+               FontSize="10"
+               TextColor="#6B7A8C"
+               LineBreakMode="WordWrap" />
+    </Grid>
+</ContentPage>

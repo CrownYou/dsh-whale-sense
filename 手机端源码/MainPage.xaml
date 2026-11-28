@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:svc="clr-namespace:MauiApp1.Services"
+             x:Class="MauiApp1.MainPage"
+             BackgroundColor="#0B0F14"
+             Shell.NavBarIsVisible="False"
+             Title="大肥鱼也要看">
+
+    <Grid Padding="14,10,14,12" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="10">
+
+        <!-- 标题 + 状态 -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="大肥鱼也要看" FontSize="20" FontAttributes="Bold" TextColor="#F3F7FA" />
+                <Label x:Name="SubTitleLabel"
+                       Text="等待启动"
+                       FontSize="11"
+                       TextColor="#7C8A9A"
+                       LineBreakMode="TailTruncation" />
+            </VerticalStackLayout>
+
+            <Border Grid.Column="1"
+                    x:Name="StateBadge"
+                    BackgroundColor="#1F2937"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="12,6"
+                    VerticalOptions="Center">
+                <Label x:Name="StateLabel"
+                       Text="已停止"
+                       FontSize="12"
+                       FontAttributes="Bold"
+                       TextColor="#9AA7B4" />
+            </Border>
+        </Grid>
+
+        <!-- 本机 IP / 端口 / 电脑：一行一条，窄屏也不会溢出 -->
+        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="12,9">
+            <Grid RowDefinitions="Auto,Auto,Auto"
+                  ColumnDefinitions="52,*,Auto"
+                  RowSpacing="7"
+                  ColumnSpacing="8">
+
+                <Label Grid.Row="0" Grid.Column="0" Text="本机 IP" Style="{StaticResource Caption}" VerticalOptions="Center" />
+                <Label Grid.Row="0" Grid.Column="1" x:Name="IpValue" Text="—" Style="{StaticResource Value}" FontSize="14" VerticalOptions="Center" />
+                <Label Grid.Row="0" Grid.Column="2" x:Name="IpDetail" Text="未联网" Style="{StaticResource Hint}" VerticalOptions="Center" HorizontalTextAlignment="End" />
+
+                <Label Grid.Row="1" Grid.Column="0" Text="端口" Style="{StaticResource Caption}" VerticalOptions="Center" />
+                <Label Grid.Row="1" Grid.Column="1" x:Name="PortValue" Text="8080" Style="{StaticResource Value}" FontSize="14" VerticalOptions="Center" />
+                <Label Grid.Row="1" Grid.Column="2" x:Name="PortDetail" Text="未监听" Style="{StaticResource Hint}" VerticalOptions="Center" HorizontalTextAlignment="End" />
+
+                <Label Grid.Row="2" Grid.Column="0" Text="电脑" Style="{StaticResource Caption}" VerticalOptions="Center" />
+                <Label Grid.Row="2" Grid.Column="1" x:Name="PeerValue" Text="等待" Style="{StaticResource Value}" FontSize="14" VerticalOptions="Center" />
+                <Label Grid.Row="2" Grid.Column="2" x:Name="PeerDetail" Text="等电脑来查询" Style="{StaticResource Hint}" VerticalOptions="Center" HorizontalTextAlignment="End" />
+            </Grid>
+        </Border>
+
+        <!-- 画面 -->
+        <Border Grid.Row="2"
+                BackgroundColor="#05070A"
+                Stroke="#1E2937"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 14"
+                Padding="0">
+            <Grid>
+                <svc:CameraPreview x:Name="PreviewView"
+                                   HorizontalOptions="Fill"
+                                   VerticalOptions="Fill" />
+
+                <Label x:Name="PreviewHint"
+                       Text="点「启动」开始采集&#10;画面会实时显示在这里并推给电脑"
+                       TextColor="#4B5A6B"
+                       FontSize="13"
+                       HorizontalTextAlignment="Center"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+
+                <!-- 电脑推来的提示（文字 / 语音）就显示在这里 -->
+                <Border x:Name="MessageBanner"
+                        BackgroundColor="#F21B2430"
+                        Stroke="#22C55E"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="10,8"
+                        Margin="10"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Start"
+                        IsVisible="False">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="电脑消息"
+                               FontSize="10"
+                               TextColor="#7C8A9A" />
+                        <Label x:Name="MessageLabel"
+                               Text=""
+                               FontSize="14"
+                               TextColor="#F3F7FA"
+                               LineBreakMode="WordWrap"
+                               MaxLines="4" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border x:Name="OverlayChip"
+                        BackgroundColor="#B3000000"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="8,4"
+                        Margin="10"
+                        HorizontalOptions="Start"
+                        VerticalOptions="End"
+                        IsVisible="False">
+                    <Label x:Name="OverlayLabel" Text="" FontSize="11" TextColor="#C7D2DE" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- 底部：网络通信情况 + 操作 -->
+        <VerticalStackLayout Grid.Row="3" Spacing="8">
+            <Border Style="{StaticResource Card}" Padding="10,8">
+                <VerticalStackLayout Spacing="3">
+                    <Label x:Name="StatsLabel"
+                           Text="未启动"
+                           FontSize="12"
+                           TextColor="#C7D2DE"
+                           LineBreakMode="WordWrap" />
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                        <Label x:Name="AudioLabel"
+                               Grid.Column="0"
+                               Text="声音 待启动"
+                               FontSize="11"
+                               TextColor="#8FA0B3"
+                               VerticalOptions="Center" />
+                        <ProgressBar x:Name="AudioLevelBar"
+                                     Grid.Column="1"
+                                     Progress="0"
+                                     ProgressColor="#22C55E"
+                                     HeightRequest="6"
+                                     VerticalOptions="Center" />
+                        <Switch x:Name="MicSwitch"
+                                Grid.Column="2"
+                                Toggled="OnMicToggled"
+                                OnColor="#22C55E"
+                                Scale="0.75"
+                                VerticalOptions="Center" />
+                    </Grid>
+
+                    <Label x:Name="NetLine"
+                           Text="网络：等待启动"
+                           FontSize="11"
+                           TextColor="#8FA0B3"
+                           LineBreakMode="WordWrap" />
+                    <BoxView HeightRequest="1" Color="#1E2937" Margin="0,2" />
+                    <Label x:Name="MiniLog"
+                           Text="日志会显示在这里"
+                           FontSize="10"
+                           TextColor="#5F6E80"
+                           LineBreakMode="TailTruncation"
+                           MaxLines="3" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                <Button Grid.Column="0"
+                        x:Name="StartButton"
+                        Text="启动"
+                        Clicked="OnStartStopClicked"
+                        BackgroundColor="#22C55E"
+                        TextColor="#04210F"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        CornerRadius="12"
+                        HeightRequest="48" />
+
+                <Button Grid.Column="1"
+                        Text="设置"
+                        Clicked="OnSettingsClicked"
+                        Style="{StaticResource GhostButton}"
+                        HeightRequest="48" />
+
+                <Button Grid.Column="2"
+                        Text="对话"
+                        Clicked="OnLogClicked"
+                        Style="{StaticResource GhostButton}"
+                        HeightRequest="48" />
+
+                <Button Grid.Column="3"
+                        Text="帮助"
+                        Clicked="OnHelpClicked"
+                        Style="{StaticResource GhostButton}"
+                        HeightRequest="48" />
+            </Grid>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

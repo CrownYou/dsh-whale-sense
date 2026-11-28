@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.HelpPage"
+             BackgroundColor="#0B0F14"
+             Title="帮助">
+
+    <Grid RowDefinitions="*,Auto" Padding="12,10,12,14" RowSpacing="10">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="12">
+
+                <!-- 这是什么 -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="这是什么" Style="{StaticResource SectionTitle}" />
+                        <Label Style="{StaticResource Body}"
+                               Text="把手机变成电脑（或 AI）的眼睛、耳朵和嘴巴：手机负责看和听，电脑负责看画面、听声音，还能反过来给手机发文字和语音。" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 三步开始 -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="三步开始" Style="{StaticResource SectionTitle}" />
+                        <Label Style="{StaticResource Body}"
+                               Text="1. 手机和电脑连同一个 WiFi（或手机开热点，电脑连它）" />
+                        <Label Style="{StaticResource Body}"
+                               Text="2. 点下面的「启动」，上方状态会显示「待机」，等电脑来找" />
+                        <Label Style="{StaticResource Body}"
+                               Text="3. 把整个 电脑端可运行文件 文件夹放进 AI 的工作区（workspace / 项目目录）里，然后跟 AI 说一句：" />
+                        <Border BackgroundColor="#0F1620"
+                                Stroke="#1E2937"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 8"
+                                Padding="10,8">
+                            <Label Style="{StaticResource Body}"
+                                   Text="读一下 电脑端可运行文件\AGENT.md，然后看看手机那边现在是什么画面。"
+                                   TextColor="#9CC8FF" />
+                        </Border>
+                        <Label Style="{StaticResource Hint}" LineBreakMode="WordWrap"
+                               Text="AI 会自己读取 AGENT.md、自己调用里面的命令，你什么都不用点。" />
+                        <Label Style="{StaticResource Hint}" LineBreakMode="WordWrap"
+                               Text="电脑端不知道手机 IP 也没关系，--ip auto 会自动发现。" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 对 AI 说什么 -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="你可以这样对 AI 说" Style="{StaticResource SectionTitle}" />
+
+                        <Grid ColumnDefinitions="*,1.6*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                              RowSpacing="9" ColumnSpacing="10">
+
+                            <Label Grid.Row="0" Grid.Column="0" Text="你想干的事"
+                                   FontSize="12" FontAttributes="Bold" TextColor="#7C8A9A" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="对 AI 说"
+                                   FontSize="12" FontAttributes="Bold" TextColor="#7C8A9A" />
+
+                            <Label Grid.Row="1" Grid.Column="0" Style="{StaticResource Body}" Text="看看手机那边" />
+                            <Label Grid.Row="1" Grid.Column="1" Style="{StaticResource Body}" TextColor="#9CC8FF"
+                                   Text="「看看手机那边现在是什么画面」" />
+
+                            <Label Grid.Row="2" Grid.Column="0" Style="{StaticResource Body}" Text="听听有没有声音" />
+                            <Label Grid.Row="2" Grid.Column="1" Style="{StaticResource Body}" TextColor="#9CC8FF"
+                                   Text="「听听手机那边有没有人说话」" />
+
+                            <Label Grid.Row="3" Grid.Column="0" Style="{StaticResource Body}" Text="知道对方说了什么" />
+                            <Label Grid.Row="3" Grid.Column="1" Style="{StaticResource Body}" TextColor="#9CC8FF"
+                                   Text="「听听手机那边在说什么，转成文字给我」" />
+
+                            <Label Grid.Row="4" Grid.Column="0" Style="{StaticResource Body}" Text="让手机出个声" />
+                            <Label Grid.Row="4" Grid.Column="1" Style="{StaticResource Body}" TextColor="#9CC8FF"
+                                   Text="「让手机念一句：该喝水了」" />
+
+                            <Label Grid.Row="5" Grid.Column="0" Style="{StaticResource Body}" Text="让手机播一段声音" />
+                            <Label Grid.Row="5" Grid.Column="1" Style="{StaticResource Body}" TextColor="#9CC8FF"
+                                   Text="「把 提示.wav 发到手机上播一下」" />
+                        </Grid>
+
+                        <Label Style="{StaticResource Hint}" LineBreakMode="WordWrap"
+                               Text="AI 会按 AGENT.md 里的命令去调，不用你记参数。" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 界面怎么看 -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="界面上这些是什么意思" Style="{StaticResource SectionTitle}" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 本机 IP：电脑端要用的地址（用 --ip auto 时不用手填）" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 端口 8080：控制口，电脑发查询用；视频 8081 是推画面用的" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 电脑：等待 = 还没有电脑连；在线 = 已经有电脑连上了" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 采集/已推/帧率：手机拍到多少帧、发出去多少帧、每秒几帧" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 声音：每秒发多少个音频包；右边开关是麦克风总开关" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 待机 / 推流中：右上角徽章就是当前状态" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 设置 -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="设置里能调什么" Style="{StaticResource SectionTitle}" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 分辨率 / 帧率 / 质量：网络差就调小，跟得上比清晰更重要" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 摄像头 / 旋转 / 镜像 / 补光灯：画面方向不对或太暗时用" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 端口：一般不用改；改了电脑端也要一致" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 连接密码：设了之后，电脑端要带同样的密码（或者直接告诉 AI 密码）" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 提示音：电脑连上响「叮铃铃」，断开响「嘟嘟嘟」" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 采集麦克风 / 主动广播 / 打开自动开始" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 常见问题 -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="常见问题" Style="{StaticResource SectionTitle}" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 电脑一直找不到：App 还开着吗？点「启动」了吗？是不是不在同一个 WiFi？" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 有画面没声音：检查麦克风权限，以及「采集麦克风」开关" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 画面卡：把分辨率降到 320×240、帧率降到 2、质量降到 60" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 画面停住但声音还在：App 会自动重启相机（6 秒没画面），等几秒；一直不动就点一次「启动」" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 收不到电脑发来的提示：电脑端的嘴巴端口要和这里一致（默认 8083）" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 怎么给电脑发消息：点底部「对话」→ 输入 → 发送；电脑收到后会显示「已读」" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 电脑发来的横幅和语音也会出现在「对话」里，标着「收到 / 收到的语音」" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 对话页顶部有连接状态：绿点「电脑已连接」就是电脑在线，灰字就是没连上" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 手机发烫、耗电快：相机+编码+WiFi 的正常代价，插着电用会好很多" />
+                        <Label Style="{StaticResource Body}"
+                               Text="• 换了 WiFi 后 IP 变了：不用管，电脑端 --ip auto 会自己纠正" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 支持作者 -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="支持作者" Style="{StaticResource SectionTitle}" />
+                        <Label Style="{StaticResource Body}"
+                               Text="个人创作不易，请多多支持 🐋"
+                               FontAttributes="Bold"
+                               FontSize="16"
+                               TextColor="#FBBF24" />
+                        <Label Style="{StaticResource Body}"
+                               Text="从把手机变成摄像头，到声音回传、让手机说话，再到「能听懂我说话」的语音识别——这个 App 是一点点自己磨出来的。它免费、没有广告，也不收集你的任何数据。" />
+                        <Label Style="{StaticResource Body}"
+                               Text="如果它刚好帮到了你，欢迎随意打赏一点，请我喝杯奶茶。金额随意，心意就好。" />
+                        <Image Source="donate_qr.png"
+                               Aspect="AspectFit"
+                               HeightRequest="300"
+                               HorizontalOptions="Center" />
+                        <Label Style="{StaticResource Hint}"
+                               Text="微信扫码 · 感谢每一份支持"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Button Grid.Row="1"
+                Text="关闭"
+                Clicked="OnCloseClicked"
+                Style="{StaticResource PrimaryButton}"
+                HeightRequest="46" />
+    </Grid>
+</ContentPage>
