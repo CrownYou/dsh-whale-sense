@@ -1,5 +1,43 @@
 # 大肥鱼也要看 · 手机是眼睛、耳朵和嘴巴
 
+> **给 AI 代理的一句话**：把下面这句发给你的 AI ——
+> 「帮我装这个插件：https://github.com/CrownYou/dsh-whale-sense」
+>
+> 它会 clone 本仓库、把 `dafeiyu-tools` 装进 DSH；第一次用工具时自动下载运行时（约 325MB），
+> 之后就能看手机画面、听手机说话、让手机替你开口。
+
+## 快速开始
+
+**1. 装插件（AI 或人，任选其一）**
+
+```powershell
+git clone https://github.com/CrownYou/dsh-whale-sense.git C:\dsh-whale-sense
+dsh plugin --profile <你的档案名> add link:C:\dsh-whale-sense
+```
+
+也可以在 DSH 里 **Plugins → Add plugin**，选克隆下来的目录。
+
+**2. 装手机端**
+
+下载 Release 里的 `mobile.zip`，解压后安装 APK；打开 App，给相机/麦克风权限，点「启动」。
+手机和电脑连同一个 WiFi。
+
+**3. 让 AI 用**
+
+新开一个会话，对 AI 说「看看我手机那边」。它内部会调：
+
+| 工具 | 作用 |
+|---|---|
+| `dafeiyu_install` | 第一次用：自动下载并安装运行时（约 325MB，带进度和超时） |
+| `dafeiyu_see` | 抓一张手机画面，存成 jpg 并返回路径 |
+| `dafeiyu_listen` | 听手机说话并转文字（本地 Whisper，离线） |
+| `dafeiyu_say` | 给手机发话（弹横幅 + 朗读，带已读回执） |
+| `dafeiyu_status` | 查手机在不在线、分辨率、帧率 |
+
+> 电脑端防火墙要放行 **UDP 8081 / 8082**（运行一次 `放行防火墙.ps1`，会弹 UAC）。
+
+---
+
 把安卓手机变成 **摄像头 + 麦克风 + 喇叭**，通过局域网给电脑（或 AI 代理）当感官：
 **看画面、听声音、听懂说话、开口说回去**。
 
