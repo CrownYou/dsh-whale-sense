@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#0B2545"/>
+      <stop offset="1" stop-color="#123B63"/>
+    </linearGradient>
+    <linearGradient id="whale" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#BEF4FF"/>
+      <stop offset="1" stop-color="#2E8BE8"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <ellipse cx="118" cy="132" rx="66" ry="42" fill="url(#whale)"/>
+  <path d="M180 116 C 198 96 220 92 228 100 C 218 116 204 128 186 134 Z" fill="#5FCBFF"/>
+  <path d="M180 140 C 198 152 212 170 214 186 C 198 186 182 172 172 154 Z" fill="#3FA9F0"/>
+  <ellipse cx="78" cy="176" rx="56" ry="26" fill="#F2FDFF" opacity="0.9"/>
+  <circle cx="96" cy="122" r="9" fill="#0A1E4E"/>
+  <circle cx="92" cy="118" r="3.6" fill="#FFFFFF"/>
+  <ellipse cx="124" cy="146" rx="10" ry="6" fill="#FF8FA8" opacity="0.5"/>
+  <path d="M62 96 A 30 30 0 0 0 62 156" stroke="#7FE3FF" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.9"/>
+  <path d="M44 82 A 48 48 0 0 0 44 172" stroke="#7FE3FF" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.5"/>
+</svg>

@@ -1,0 +1,33 @@
+{
+  "name": "dafeiyu-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "大肥鱼也要看：让 AI 看见、听见、说出（手机当摄像头/麦克风/喇叭）。装一次即可，运行时首次使用时自动下载。",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "plugin-docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "camera",
+    "microphone",
+    "whisper",
+    "embedded"
+  ],
+  "license": "MIT"
+}

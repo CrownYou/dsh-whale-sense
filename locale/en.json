@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DaFeiYu (phone as eyes, ears and mouth)",
+    "description": "Lets the AI look through the phone camera, hear what the phone hears, and speak through the phone. The runtime downloads automatically on first use.",
+    "detail": "plugin-docs/DETAIL.md"
+  }
+}
