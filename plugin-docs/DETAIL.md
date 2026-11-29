@@ -18,20 +18,20 @@ dsh plugin --profile <档案名> add link:C:\dsh-whale-sense
 
 装完**新开一个会话**，AI 就会多出 5 个工具。
 
-## 运行时（自动下载，Gitee 优先）
+## 运行时（自动下载）
 
 调用 `dafeiyu_install`（其他工具缺运行时会提示先调它）：
 
 1. 检查 `%LOCALAPPDATA%\DaFeiYu\dfy\dfy.exe`；
-2. 没有 → 先查 **Gitee** 的 Release，再查 GitHub，找到电脑端安装包后下载解压；
+2. 没有 → 查 GitHub Release 里的 `PC.zip`（约 325MB）下载解压；
 3. 之后直接复用，不再下载。
 
-Gitee 单个附件上限 100MB，所以电脑端包会切成 `PC.zip.001`、`PC.zip.002`… 插件按顺序下载后
-自动拼接再解压；只要 Gitee Release 里的附件名保持这个格式即可。
+说明：也支持 `PC.zip.001`、`PC.zip.002` 这种分段包（按名字排序下载后自动拼接），
+当前用不到，留着给放不下的镜像站备用。
 
 下载有 **15 分钟硬上限**，超时会报错并给出提示，不会一直挂着。
 
-插件的 `home` / `source`（`gitee` 或 `github`）/ `releaseUrl` 都可以在配置里改。
+插件的 `home` / `source`（`github` 或 `gitee`）/ `releaseUrl` 都可以在配置里改。
 
 ## 工具
 

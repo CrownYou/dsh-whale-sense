@@ -20,12 +20,12 @@ const DEFAULT_REPO = 'CrownYou/dsh-whale-sense'
 // 下载源：Gitee 优先（国内快），GitHub 兜底
 const SOURCES = [
   {
-    name: 'gitee',
-    api: (repo) => `https://gitee.com/api/v5/repos/${repo}/releases/latest`,
-  },
-  {
     name: 'github',
     api: (repo) => `https://api.github.com/repos/${repo}/releases/latest`,
+  },
+  {
+    name: 'gitee',
+    api: (repo) => `https://gitee.com/api/v5/repos/${repo}/releases/latest`,
   },
 ]
 
@@ -113,7 +113,7 @@ async function resolveAssetUrls(config) {
       return urls
     }
   }
-  throw new Error(`Gitee / GitHub 的 Release 里都没找到 PC.zip（或 PC.zip.001 这类分段包）`)
+  throw new Error(`Release 里没找到 PC.zip（或 PC.zip.001 这类分段包）`)
 }
 
 let logFn = null
@@ -287,7 +287,7 @@ export function apply(ctx, config) {
 
   ctx.tools.register(({
     name: 'dafeiyu_install',
-    description: '准备大肥鱼运行时：没装就先从 Gitee、再从 GitHub 的 Release 下载电脑端安装包（分段包会自动拼接，约 325MB）并解压到本机，装过就直接返回。下载有 15 分钟上限，超时会报错而不是一直卡住。其他 dafeiyu_* 工具不会自动下载，缺运行时会提示先调用本工具。',
+    description: '准备大肥鱼运行时：没装就从 GitHub Release 下载电脑端安装包（约 325MB，分段包会自动拼接）并解压到本机，装过就直接返回。下载有 15 分钟上限，超时会报错而不是一直卡住。其他 dafeiyu_* 工具不会自动下载，缺运行时会提示先调用本工具。',
     parameters: {},
     output: { schema: OUT, render: (_a, v) => [{ type: 'text', text: v.text }] },
     timeoutMs: 20 * 60 * 1000,
