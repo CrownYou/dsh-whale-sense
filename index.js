@@ -9,6 +9,7 @@
 
 import { execFile } from 'node:child_process'
 import { cpSync, createReadStream, createWriteStream, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import http from 'node:http'
 import https from 'node:https'
 import os from 'node:os'
 import path from 'node:path'
@@ -124,7 +125,8 @@ function ctxLog(message) {
 function download(url, dest, { deadline, onProgress, redirects = 0 } = {}) {
   return new Promise((resolve, reject) => {
     if (redirects > 5) return reject(new Error('重定向过多'))
-    const req = https.get(url, { headers: { 'user-agent': 'dafeiyu-dsh-plugin' } }, (res) => {
+    const client = url.startsWith('http://') ? http : https
+    const req = client.get(url, { headers: { 'user-agent': 'dafeiyu-dsh-plugin' } }, (res) => {
       if (res.statusCode && res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
         res.resume()
         return resolve(download(new URL(res.headers.location, url).toString(), dest, redirects + 1))
@@ -182,6 +184,20 @@ function withTimeout(promise, ms, message) {
     promise,
     new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(message)), ms) }),
   ]).finally(() => clearTimeout(timer))
+}
+
+function extractZip(zip, dest) {
+  const systemRoot = process.env.SystemRoot || 'C:\\Windows'
+  const tar = path.join(systemRoot, 'System32', 'tar.exe')
+  if (existsSync(tar)) {
+    // Windows 10 1803+ 自带 bsdtar，直接支持 zip，而且快
+    return run(tar, ['-xf', zip, '-C', dest], os.tmpdir(), 8 * 60 * 1000)
+  }
+  const ps = path.join(systemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe')
+  return run(ps,
+    ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command',
+      `Expand-Archive -LiteralPath '${zip}' -DestinationPath '${dest}' -Force`],
+    os.tmpdir(), 8 * 60 * 1000)
 }
 
 function findDfyExe(dir) {
@@ -249,13 +265,8 @@ export function apply(ctx, config) {
         }
 
         const extract = mkdtempSync(path.join(os.tmpdir(), 'dafeiyu-extract-'))
-        const r = await withTimeout(
-          run('powershell',
-            ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command',
-              `Expand-Archive -LiteralPath '${zip}' -DestinationPath '${extract}' -Force`],
-            os.tmpdir(), 8 * 60 * 1000),
-          8 * 60 * 1000, '解压超过 8 分钟')
-        if (r.code !== 0) throw new Error(r.text || '解压失败')
+        const r = await withTimeout(extractZip(zip, extract), 8 * 60 * 1000, '解压超过 8 分钟')
+        if (r.code !== 0) throw new Error((r.text || '解压失败') + `（exit ${r.code}）`)
 
         const found = findDfyExe(extract)
         if (!found) throw new Error('压缩包里没找到 dfy\\dfy.exe')
