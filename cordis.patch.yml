@@ -1,4 +1,4 @@
-﻿- insert:
-    - id: dafeiyu-tools
-      name: 'dafeiyu-tools'
+- insert:
+    - id: dsh-whale-sense
+      name: 'dsh-whale-sense'
       config: {}

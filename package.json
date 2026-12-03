@@ -1,14 +1,17 @@
 {
-  "name": "dafeiyu-tools",
+  "name": "dsh-whale-sense",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "大肥鱼也要看：让 AI 看见、听见、说出（手机当摄像头/麦克风/喇叭）。装一次即可，运行时首次使用时自动下载。",
+  "icon": "icon.svg",
+  "description": "大肥鱼也要看：让 AI 用手机当眼睛、耳朵和嘴巴——看画面、听声音、把说话转成文字（本地 Whisper）、让手机念出来。装好后新开会话，直接说「看看我手机」；手机端装 Release 里的 mobile.zip，打开点「启动」，与电脑同一 WiFi。首次调用会自动下载运行时（约 325MB）。",
   "main": "index.js",
   "exports": {
     ".": "./index.js",
+    "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./icon.svg",
+    "./icon.svg": "./icon.svg"
   },
   "files": [
     "index.js",

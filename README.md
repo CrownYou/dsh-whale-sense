@@ -3,7 +3,7 @@
 > **给 AI 代理的一句话**：把下面这句发给你的 AI ——
 > 「帮我装这个插件：https://github.com/CrownYou/dsh-whale-sense」
 >
-> 它会 clone 本仓库、把 `dafeiyu-tools` 装进 DSH；第一次用工具时自动下载运行时（约 325MB），
+> 它会 clone 本仓库、把 `dsh-whale-sense` 装进 DSH；第一次用工具时自动下载运行时（约 325MB），
 > 之后就能看手机画面、听手机说话、让手机替你开口。
 
 ## 效果
