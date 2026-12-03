@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "dsh-whale-sense",
+    "description": "让 AI 用手机当眼睛、耳朵和嘴巴：看画面、听声音、把说话转成文字（本地 Whisper）、让手机念出来。装好后新开一个会话，直接说「看看我手机」就行；手机端装 Release 里的 mobile.zip，打开点「启动」，和电脑连同一个 WiFi。首次调用会自动下载运行时（约 325MB）。",
+    "detail": "plugin-docs/DETAIL.md"
+  }
+}

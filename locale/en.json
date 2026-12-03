@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "dsh-whale-sense",
+    "description": "Use the phone as the AI's eyes, ears and mouth: look through the camera, hear the microphone, transcribe speech locally with Whisper, and speak through the phone. After installing, open a new session and just say \"look at my phone\". Install mobile.zip from the release, tap Start, and keep the phone on the same Wi-Fi. The runtime (~325 MB) downloads on first use.",
+    "detail": "plugin-docs/DETAIL.md"
+  }
+}
