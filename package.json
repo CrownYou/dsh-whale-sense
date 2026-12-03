@@ -9,14 +9,12 @@
   "exports": {
     ".": "./index.js",
     "./package.json": "./package.json",
-    "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg",
     "./icon.svg": "./icon.svg"
   },
   "files": [
     "index.js",
     "cordis.patch.yml",
-    "locale/*.json",
     "plugin-docs",
     "icon.svg"
   ],
