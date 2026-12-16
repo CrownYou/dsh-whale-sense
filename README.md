@@ -10,11 +10,11 @@
 
 **看**：AI 直接读手机拍到的 LCD，判断驱动是否正常、点阵对不对，再看小人在四个方向上的移动。
 
-![AI 通过手机看 LCD 并分析](docs/usage-desktop.png)
+![AI 通过手机看 LCD 并分析](电脑端源码/插件/docs/usage-desktop.png)
 
 **用**：手机端推流中，顶部显示电脑是否在线；电脑发来的话会以横幅弹在画面里，人在外面也能收到。
 
-<img src="docs/usage-phone.png" width="320" alt="手机端推流中，收到电脑发来的消息">
+<img src="电脑端源码/插件/docs/usage-phone.png" width="320" alt="手机端推流中，收到电脑发来的消息">
 
 ---
 ## 快速开始
@@ -26,7 +26,7 @@ git clone https://github.com/CrownYou/dsh-whale-sense.git C:\dsh-whale-sense
 dsh plugin --profile <你的档案名> add link:C:\dsh-whale-sense\电脑端源码\插件
 ```
 
-也可以在 DSH 里 **Plugins → Add plugin**，选克隆下来的目录。
+也可以在 DSH 里 **Plugins → Add plugin**，选克隆下来的 `电脑端源码\插件` 目录。
 
 **2. 装手机端**
 
