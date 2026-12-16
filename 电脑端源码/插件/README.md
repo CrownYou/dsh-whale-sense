@@ -23,7 +23,7 @@
 
 ```powershell
 git clone https://github.com/CrownYou/dsh-whale-sense.git C:\dsh-whale-sense
-dsh plugin --profile <你的档案名> add link:C:\dsh-whale-sense
+dsh plugin --profile <你的档案名> add link:C:\dsh-whale-sense\电脑端源码\插件
 ```
 
 也可以在 DSH 里 **Plugins → Add plugin**，选克隆下来的目录。
