@@ -840,11 +840,13 @@ public sealed class CameraHub : IDisposable
         if (command.ResolutionText is not null &&
             CamProtocol.TryParseResolution(command.ResolutionText, out var width, out var height))
         {
-            if (width != _settings.ResolutionWidth || height != _settings.ResolutionHeight)
+            var wasMax = _settings.UseMaxResolution;
+            _settings.UseMaxResolution = false;
+            if (width != _settings.ResolutionWidth || height != _settings.ResolutionHeight || wasMax)
             {
                 _settings.SetResolution(width, height);
                 needRestart = true;
-                _log.Info("CAM", $"电脑要求切换分辨率 → {_settings.ResolutionText}");
+                _log.Info("CAM", $"电脑要求切换分辨率 → {_settings.ResolutionLabel}" + (wasMax ? $"（原为 {CamProtocol.MaxResolutionChoice}）" : string.Empty));
             }
         }
 

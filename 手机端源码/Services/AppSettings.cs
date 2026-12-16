@@ -37,6 +37,8 @@ public sealed class AppSettings
 
     public int ResolutionHeight { get; set; } = 240;
 
+    public bool UseMaxResolution { get; set; }
+
     public double Fps { get; set; } = 3;
 
     public bool FrontCamera { get; set; }
@@ -58,6 +60,8 @@ public sealed class AppSettings
 
     public string ResolutionText => CamProtocol.FormatResolution(ResolutionWidth, ResolutionHeight);
 
+    public string ResolutionLabel => UseMaxResolution ? CamProtocol.MaxResolutionChoice : ResolutionText;
+
     public void SetResolution(int width, int height)
     {
         ResolutionWidth = width;
@@ -69,6 +73,7 @@ public sealed class AppSettings
         Facing = FrontCamera ? CameraFacing.Front : CameraFacing.Back,
         Width = ResolutionWidth,
         Height = ResolutionHeight,
+        UseMaxResolution = UseMaxResolution,
         JpegQuality = JpegQuality,
         Fps = Fps,
         RotationMode = RotationMode,
@@ -89,6 +94,7 @@ public sealed class AppSettings
             Chimes = Preferences.Default.Get("eyes.chimes", Chimes);
             ResolutionWidth = Preferences.Default.Get("eyes.resW", ResolutionWidth);
             ResolutionHeight = Preferences.Default.Get("eyes.resH", ResolutionHeight);
+            UseMaxResolution = Preferences.Default.Get("eyes.maxRes", UseMaxResolution);
             Fps = Preferences.Default.Get("eyes.fps", Fps);
             FrontCamera = Preferences.Default.Get("eyes.front", FrontCamera);
             MirrorFront = Preferences.Default.Get("eyes.mirror", MirrorFront);
@@ -200,6 +206,7 @@ public sealed class AppSettings
             Preferences.Default.Set("eyes.chimes", Chimes);
             Preferences.Default.Set("eyes.resW", ResolutionWidth);
             Preferences.Default.Set("eyes.resH", ResolutionHeight);
+            Preferences.Default.Set("eyes.maxRes", UseMaxResolution);
             Preferences.Default.Set("eyes.fps", Fps);
             Preferences.Default.Set("eyes.front", FrontCamera);
             Preferences.Default.Set("eyes.mirror", MirrorFront);

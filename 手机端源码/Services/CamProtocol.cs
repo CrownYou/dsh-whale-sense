@@ -25,6 +25,9 @@ public static class CamProtocol
     /// <summary>片号/总片数字段都是 1 字节。</summary>
     public const int MaxChunksPerFrame = 255;
 
+    /// <summary>一帧能装下的最大字节数（总片数 × 单片数据）。</summary>
+    public const int MaxFrameBytes = MaxChunksPerFrame * MaxChunkPayload;
+
     public const int ControlPortDefault = 8080;
     public const int VideoPortDefault = 8081;
 
@@ -71,6 +74,9 @@ public static class CamProtocol
 
     /// <summary>电脑端校验帧长度必须 &gt; 512 字节，小于它的帧会被直接丢掉。</summary>
     public const int MinAcceptedFrameBytes = 513;
+
+    /// <summary>设置里的“最高”选项：用摄像头能提供的最大预览尺寸。</summary>
+    public const string MaxResolutionChoice = "最高（自动）";
 
     /// <summary>板子认的分辨率表（和 eyes_view.py 的 RESOLUTIONS 一致）。</summary>
     public static readonly string[] ResolutionChoices =

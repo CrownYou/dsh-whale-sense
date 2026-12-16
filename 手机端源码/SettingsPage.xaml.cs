@@ -18,12 +18,22 @@ public partial class SettingsPage : ContentPage
         _settings = settings;
         _log = log;
 
-        ResolutionPicker.ItemsSource = CamProtocol.ResolutionChoices.ToList();
-        var currentResolution = CamProtocol.FormatResolution(settings.ResolutionWidth, settings.ResolutionHeight);
-        ResolutionPicker.SelectedItem = CamProtocol.ResolutionChoices.Contains(currentResolution)
-            ? currentResolution
-            : CamProtocol.ResolutionChoices.FirstOrDefault(r =>
-                CamProtocol.TryParseResolution(r, out var w, out var h) && w == 320 && h == 240) ?? CamProtocol.ResolutionChoices[5];
+        var resolutions = new List<string> { CamProtocol.MaxResolutionChoice };
+        resolutions.AddRange(CamProtocol.ResolutionChoices);
+        ResolutionPicker.ItemsSource = resolutions;
+
+        if (settings.UseMaxResolution)
+        {
+            ResolutionPicker.SelectedItem = CamProtocol.MaxResolutionChoice;
+        }
+        else
+        {
+            var currentResolution = CamProtocol.FormatResolution(settings.ResolutionWidth, settings.ResolutionHeight);
+            ResolutionPicker.SelectedItem = CamProtocol.ResolutionChoices.Contains(currentResolution)
+                ? currentResolution
+                : CamProtocol.ResolutionChoices.FirstOrDefault(r =>
+                    CamProtocol.TryParseResolution(r, out var w, out var h) && w == 320 && h == 240) ?? CamProtocol.ResolutionChoices[5];
+        }
 
         CameraPicker.ItemsSource = new List<string> { "后置摄像头", "前置摄像头" };
         CameraPicker.SelectedIndex = settings.FrontCamera ? 1 : 0;
@@ -99,7 +109,10 @@ public partial class SettingsPage : ContentPage
         }
 
         var resolution = ResolutionPicker.SelectedItem as string;
-        if (!CamProtocol.TryParseResolution(resolution, out var width, out var height))
+        var useMax = resolution == CamProtocol.MaxResolutionChoice;
+        var width = 0;
+        var height = 0;
+        if (!useMax && !CamProtocol.TryParseResolution(resolution, out width, out height))
         {
             await DisplayAlert("分辨率不对", "请从列表里选一个分辨率。", "知道了");
             return;
@@ -116,7 +129,16 @@ public partial class SettingsPage : ContentPage
             _settings.Password = (PasswordEntry.Text ?? string.Empty).Trim();
             _settings.Chimes = ChimeSwitch.IsToggled;
             _settings.Microphone = MicSwitch.IsToggled;
-            _settings.SetResolution(width, height);
+            if (useMax)
+            {
+                _settings.UseMaxResolution = true;
+            }
+            else
+            {
+                _settings.UseMaxResolution = false;
+                _settings.SetResolution(width, height);
+            }
+
             _settings.Fps = Math.Round(FpsSlider.Value, 1);
             _settings.JpegQuality = (int)Math.Round(QualitySlider.Value);
             _settings.FrontCamera = CameraPicker.SelectedIndex == 1;
@@ -127,7 +149,7 @@ public partial class SettingsPage : ContentPage
             _settings.AutoStart = AutoStartSwitch.IsToggled;
             _settings.Save();
 
-            _log.Info("SYS", $"设置已更新：{_settings.ResolutionText} · {_settings.Fps:0.#} 帧/秒 · 质量 {_settings.JpegQuality}");
+            _log.Info("SYS", $"设置已更新：{_settings.ResolutionLabel} · {_settings.Fps:0.#} 帧/秒 · 质量 {_settings.JpegQuality}");
 
             await _hub.ApplySettingsAsync();
             await Navigation.PopModalAsync();

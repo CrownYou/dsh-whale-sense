@@ -186,7 +186,7 @@ public sealed class AndroidCameraSource : ICameraSource
                 return "读取摄像头参数失败";
             }
 
-            var size = PickSize(parameters.SupportedPreviewSizes, config.Width, config.Height);
+            var size = PickSize(parameters.SupportedPreviewSizes, config.Width, config.Height, config.UseMaxResolution);
             if (size is not null)
             {
                 parameters.SetPreviewSize(size.Width, size.Height);
@@ -438,9 +438,21 @@ public sealed class AndroidCameraSource : ICameraSource
             using var jpegStream = new MemoryStream();
             using (var yuv = new YuvImage(nv21, (ImageFormatType)_previewFormat, width, height, null))
             {
-                if (!yuv.CompressToJpeg(new Android.Graphics.Rect(0, 0, width, height), quality, jpegStream))
+                var rect = new Android.Graphics.Rect(0, 0, width, height);
+                if (!yuv.CompressToJpeg(rect, quality, jpegStream))
                 {
                     return null;
+                }
+
+                while (jpegStream.Length > CamProtocol.MaxFrameBytes && quality > 20)
+                {
+                    quality = Math.Max(20, quality * 4 / 5);
+                    jpegStream.SetLength(0);
+                    jpegStream.Position = 0;
+                    if (!yuv.CompressToJpeg(rect, quality, jpegStream))
+                    {
+                        return null;
+                    }
                 }
             }
 
@@ -490,7 +502,16 @@ public sealed class AndroidCameraSource : ICameraSource
             }
 
             using var stream = new MemoryStream();
-            transformed.Compress(Bitmap.CompressFormat.Jpeg!, quality, stream);
+            var fitQuality = quality;
+            transformed.Compress(Bitmap.CompressFormat.Jpeg!, fitQuality, stream);
+            while (stream.Length > CamProtocol.MaxFrameBytes && fitQuality > 20)
+            {
+                fitQuality = Math.Max(20, fitQuality * 4 / 5);
+                stream.SetLength(0);
+                stream.Position = 0;
+                transformed.Compress(Bitmap.CompressFormat.Jpeg!, fitQuality, stream);
+            }
+
             return stream.ToArray();
         }
         catch
@@ -553,11 +574,33 @@ public sealed class AndroidCameraSource : ICameraSource
         }
     }
 
-    private static Camera.Size? PickSize(IList<Camera.Size>? sizes, int wantWidth, int wantHeight)
+    private static Camera.Size? PickSize(IList<Camera.Size>? sizes, int wantWidth, int wantHeight, bool useMax)
     {
         if (sizes is null || sizes.Count == 0)
         {
             return null;
+        }
+
+        if (useMax)
+        {
+            Camera.Size? largest = null;
+            long largestArea = 0;
+            foreach (var size in sizes)
+            {
+                if (size.Width <= 0 || size.Height <= 0)
+                {
+                    continue;
+                }
+
+                var area = (long)size.Width * size.Height;
+                if (largest is null || area > largestArea)
+                {
+                    largest = size;
+                    largestArea = area;
+                }
+            }
+
+            return largest;
         }
 
         foreach (var size in sizes)

@@ -108,7 +108,7 @@
                     <VerticalStackLayout Spacing="6">
                         <Label Text="设置里能调什么" Style="{StaticResource SectionTitle}" />
                         <Label Style="{StaticResource Body}"
-                               Text="• 分辨率 / 帧率 / 质量：网络差就调小，跟得上比清晰更重要" />
+                               Text="• 分辨率 / 帧率 / 质量：网络差就调小，跟得上比清晰更重要；分辨率选「最高（自动）」用摄像头最大的预览尺寸，帧太大时会自动降 JPEG 质量" />
                         <Label Style="{StaticResource Body}"
                                Text="• 摄像头 / 旋转 / 镜像 / 补光灯：画面方向不对或太暗时用" />
                         <Label Style="{StaticResource Body}"

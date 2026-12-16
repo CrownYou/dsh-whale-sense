@@ -15,6 +15,8 @@ public sealed class CameraConfig
 
     public int Height { get; set; } = 240;
 
+    public bool UseMaxResolution { get; set; }
+
     public int JpegQuality { get; set; } = 70;
 
     public double Fps { get; set; } = 3;
