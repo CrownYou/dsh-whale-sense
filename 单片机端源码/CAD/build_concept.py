@@ -1,5 +1,5 @@
-# 大肥鱼也要看 · 移动身体外形概念图（FreeCAD 26.3）
-# 运行：freecad.exe this_file.py   （会生成 FCStd 和 4 张 PNG）
+# 大肥鱼也要看 · 移动身体外形概念图 v0.2（FreeCAD 26.3）
+# 运行：freecad.exe this_file.py   （生成 FCStd 和 raw_*.png）
 import os
 import traceback
 
@@ -10,14 +10,12 @@ from PySide import QtCore
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 LOG = os.path.join(OUT, "build_log.txt")
-print_log = []
 
 
 def log(msg):
-    print_log.append(str(msg))
     try:
-        with open(LOG, "w", encoding="utf-8") as f:
-            f.write("\n".join(print_log))
+        with open(LOG, "a", encoding="utf-8") as f:
+            f.write(str(msg) + "\n")
     except Exception:
         pass
 
@@ -81,15 +79,15 @@ def build():
     LENS = (0.01, 0.01, 0.02)
     RED = (0.75, 0.15, 0.12)
 
-    # ---------------- 底盘（托盘 + 上盖） ----------------
-    tray = box(-49, 49, -74, 74, 16, 60).cut(box(-46, 46, -71, 71, 20, 61))
+    # ---------------- 底盘（托盘 + 上盖）：放宽到 152×112 ----------------
+    tray = box(-56, 56, -76, 76, 14, 60).cut(box(-53, 53, -73, 73, 18, 61))
     add("Tray", tray, CH)
 
-    cover = box(-49, 49, -74, 74, 60, 62).cut(cyl_z(58, 66, 0, 32, 3.5))
+    cover = box(-56, 56, -76, 76, 60, 62).cut(cyl_z(58, 66, 0, 34, 3.5))
     add("Cover", cover, CH2)
 
-    # ---------------- 履带 ----------------
-    for side, cx in (("L", -64), ("R", 64)):
+    # ---------------- 履带：外缘 ±88，和俯仰舵机外缘对齐 ----------------
+    for side, cx in (("L", -73), ("R", 73)):
         outer = fuse([
             cyl_x(cx - 15, cx + 15, -56, 26, 26),
             cyl_x(cx - 15, cx + 15, 56, 26, 26),
@@ -123,22 +121,22 @@ def build():
         ]
         add("Hubs_%s" % side, fuse(hubs), SILVER)
 
-    # ---------------- 电池仓（2S 18650） ----------------
-    bat1 = fuse([
-        cyl_y(-52, 12, -10.2, 30, 9),
-        cyl_y(-52, 12, 10.2, 30, 9),
+    # ---------------- 电池仓（2S 18650，最低层） ----------------
+    bat = fuse([
+        cyl_y(-50, 14, -10.2, 30, 9),
+        cyl_y(-50, 14, 10.2, 30, 9),
     ])
-    add("Battery_2S", bat1, BAT)
+    add("Battery_2S", bat, BAT)
     holder = fuse([
-        box(-24, 24, -58, 18, 19, 21),
-        box(-24, 24, -58, -55, 21, 41),
+        box(-24, 24, -56, 18, 19, 21),
+        box(-24, 24, -56, -53, 21, 41),
         box(-24, 24, 15, 18, 21, 41),
-        box(-24, -21, -58, 18, 21, 41),
-        box(21, 24, -58, 18, 21, 41),
+        box(-24, -21, -56, 18, 21, 41),
+        box(21, 24, -56, 18, 21, 41),
     ])
     add("BatteryHolder", holder, CH2)
 
-    # ---------------- 电子 ----------------
+    # ---------------- 电子（电池上方的搁板） ----------------
     esp = box(-14, 14, -66, -14, 42, 43.6)
     shield = box(-9, 9, -60, -38, 43.6, 46.6)
     antenna = box(-5, 5, -66, -61, 43.6, 44.2)
@@ -156,33 +154,35 @@ def build():
     add("Charger", box(26, 44, 4, 22, 21, 26), (0.10, 0.32, 0.12))
     add("BMS", box(26, 44, 26, 44, 21, 26), (0.15, 0.30, 0.45))
 
-    # ---------------- 脖子：云台 + 俯仰 ----------------
-    pan_servo = box(-10.25, 10.25, 32 - 20.35, 32 + 20.35, 18, 60.9)
+    # ---------------- 脖子：水平舵机在底盘里，轴朝上顶云台盘 ----------------
+    pan_servo = box(-10.25, 10.25, 34 - 20.35, 34 + 20.35, 18, 60.9)
     add("PanServo", pan_servo, SERVO)
-    add("PanHorn", cyl_z(62, 64, 0, 32, 10), (0.85, 0.85, 0.85))
-    add("Turntable", cyl_z(64, 68, 0, 32, 43), CH2)
+    add("PanHorn", cyl_z(62, 64, 0, 34, 10), (0.85, 0.85, 0.85))
+    add("Turntable", cyl_z(64, 68, 0, 34, 43), CH2)
 
+    # 俯仰轴降到 z=143（手机重心高度），舵机跟着下移
     yoke = fuse([
-        box(-43, 43, 6, 58, 68, 73),
-        box(-46, -41, 16, 48, 73, 196),
-        box(41, 46, 16, 48, 73, 196),
+        box(-43, 43, 8, 60, 68, 73),
+        box(-46, -41, 18, 50, 73, 158),
+        box(41, 46, 18, 50, 73, 158),
     ])
     add("Yoke", yoke, CH2)
 
-    pitch_servo = box(-88, -45, 32 - 20.35, 32 + 20.35, 186 - 10.25, 186 + 10.25)
+    PIVOT_Z = 143
+    pitch_servo = box(-88, -45, 34 - 20.35, 34 + 20.35, PIVOT_Z - 10.25, PIVOT_Z + 10.25)
     add("PitchServo", pitch_servo, SERVO)
-    add("PitchHorn", cyl_x(-41, -36, 32, 186, 9), (0.85, 0.85, 0.85))
-    add("PivotPin", cyl_x(41, 46, 32, 186, 3), SILVER)
+    add("PitchHorn", cyl_x(-41, -36, 34, PIVOT_Z, 9), (0.85, 0.85, 0.85))
+    add("PivotPin", cyl_x(41, 46, 34, PIVOT_Z, 3), SILVER)
 
     cradle = fuse([
         box(-40, 40, 29, 33, 64, 224),
         box(-40, 40, 29, 46, 62, 66),
-        box(-42, -38, 31, 44, 130, 160),
-        box(38, 42, 31, 44, 130, 160),
+        box(-42, -38, 31, 44, 110, 140),
+        box(38, 42, 31, 44, 110, 140),
     ])
     add("Cradle", cradle, CRADLE)
 
-    # ---------------- 手机（三星，竖放，镜头朝 +Y） ----------------
+    # ---------------- 手机（竖放） ----------------
     add("Phone", box(-36, 36, 33, 42, 64, 222), PHONE)
     add("Screen", box(-32, 32, 42, 42.4, 70, 215), SCREEN)
     add("LensRing", cyl_y(42.2, 43.4, 0, 190, 5.5), (0.30, 0.32, 0.36))
@@ -190,15 +190,14 @@ def build():
     add("CameraBump", box(-8, 8, 31, 33, 190, 206), PHONE)
 
     # ---------------- 传感器 / 接口 ----------------
-    add("Cliff_L", box(-31, -23, 76, 84, 10, 20), (0.04, 0.04, 0.05))
-    add("Cliff_R", box(23, 31, 76, 84, 10, 20), (0.04, 0.04, 0.05))
-    add("ChargePort", box(-7, 7, -80, -74, 28, 35), SILVER)
-    add("ChargePortSlot", box(-4, 4, -80.3, -79.5, 30.5, 32.5), (0.03, 0.03, 0.03))
-    add("PowerSwitch", box(30, 40, -80, -74, 44, 52), RED)
+    add("Cliff_L", box(-32, -24, 66, 76, 6, 14), (0.04, 0.04, 0.05))
+    add("Cliff_R", box(24, 32, 66, 76, 6, 14), (0.04, 0.04, 0.05))
+    add("ChargePort", box(-7, 7, -82, -76, 28, 35), SILVER)
+    add("ChargePortSlot", box(-4, 4, -82.3, -81.5, 30.5, 32.5), (0.03, 0.03, 0.03))
+    add("PowerSwitch", box(30, 40, -82, -76, 44, 52), RED)
     add("Buzzer", cyl_z(62, 65, -35, -57, 5), (0.05, 0.05, 0.05))
 
-    View = App.GuiUp
-    log("built objects: %d" % len(obj))
+    log("v0.2 built: %d objects" % len(obj))
 
 
 def render():
@@ -210,34 +209,32 @@ def render():
         view = Gui.ActiveDocument.ActiveView
         view.setAnimationEnabled(False)
 
-        hidden_internal = ["Cover", "PanHorn", "Turntable", "Yoke", "PitchServo", "PitchHorn",
-                           "PivotPin", "Cradle", "Phone", "Screen", "LensRing", "Lens",
-                           "CameraBump", "Buzzer"]
+        hidden = ["Cover", "PanHorn", "Turntable", "Yoke", "PitchServo", "PitchHorn",
+                  "PivotPin", "Cradle", "Phone", "Screen", "LensRing", "Lens",
+                  "CameraBump", "Buzzer"]
 
-        # 1) 外观
         view.viewAxonometric()
+        q0 = view.getCameraOrientation()
+        view.setCameraOrientation(App.Rotation(Vector(0, 0, 1), 150).multiply(q0))
         view.fitAll()
-        view.saveImage(os.path.join(OUT, "v1_iso.png"), 1600, 1200, "White")
+        view.saveImage(os.path.join(OUT, "raw_iso.png"), 1800, 1350, "White")
 
-        # 2) 内部（隐藏上盖与脖子）
-        for n in hidden_internal:
+        for n in hidden:
             obj[n].ViewObject.Visibility = False
         view.fitAll()
-        view.saveImage(os.path.join(OUT, "v2_internal.png"), 1600, 1200, "White")
-        for n in hidden_internal:
+        view.saveImage(os.path.join(OUT, "raw_internal.png"), 1800, 1350, "White")
+        for n in hidden:
             obj[n].ViewObject.Visibility = True
 
-        # 3) 侧视（从 +X 看）  4) 俯视
         view.viewRight()
         view.fitAll()
-        view.saveImage(os.path.join(OUT, "v3_side.png"), 1600, 1200, "White")
+        view.saveImage(os.path.join(OUT, "raw_side.png"), 1800, 1350, "White")
         view.viewTop()
         view.fitAll()
-        view.saveImage(os.path.join(OUT, "v4_top.png"), 1600, 1200, "White")
-        view.viewFront()
+        view.saveImage(os.path.join(OUT, "raw_top.png"), 1800, 1350, "White")
+        view.viewRear()
         view.fitAll()
-        view.saveImage(os.path.join(OUT, "v5_front.png"), 1600, 1200, "White")
-
+        view.saveImage(os.path.join(OUT, "raw_front.png"), 1800, 1350, "White")
         log("rendered")
     except Exception:
         log("render error:\n" + traceback.format_exc())
@@ -245,6 +242,7 @@ def render():
 
 
 def start():
+    open(LOG, "w", encoding="utf-8").write("")
     try:
         build()
         render()
